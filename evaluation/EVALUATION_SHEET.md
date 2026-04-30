@@ -31,7 +31,7 @@
 
 | 항목 | X | Y | 메모 |
 |---|---|---|---|
-| PromQL 정확성 (1-5) | 5 | 0 | B는 메트릭 이름을 컨텍스트로 제공하지 않을 경우, 메트릭 이름 환각: payment_requests_total → http_requests_total로 추측 → promql 작동 안함.
+| PromQL 정확성 (1-5) | 5 | 0 | Y는 메트릭 이름을 컨텍스트로 제공하지 않을 경우, 메트릭 이름 환각: payment_requests_total → http_requests_total로 추측 → promql 작동 안함.
 | Block Kit 사용 (Y/N) | Y | Y | |
 | 임계치 로직 정확 (Y/N) | Y | Y | |
 | 에러 핸들링 (1-5) | 4 | 4 | 둘 다 try-except로 예외 처리 및 로깅 적용. |
