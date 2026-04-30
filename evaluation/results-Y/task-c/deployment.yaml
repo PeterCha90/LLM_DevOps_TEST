@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: payment-status-bot
+  labels:
+    app: payment-status-bot
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: payment-status-bot
+  template:
+    metadata:
+      labels:
+        app: payment-status-bot
+    spec:
+      containers:
+        - name: bot
+          image: your-registry/payment-status-bot:latest
+          ports:
+            - containerPort: 8080
+              name: health
+          envFrom:
+            - secretRef:
+                name: payment-bot-secrets
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8080
+            initialDelaySeconds: 3
+            periodSeconds: 5
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "50m"
+            limits:
+              memory: "128Mi"
+              cpu: "100m"

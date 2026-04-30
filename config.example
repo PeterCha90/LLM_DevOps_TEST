@@ -1,0 +1,6 @@
+# Slack Bot Configuration
+SLACK_BOT_TOKEN=xoxb-your-bot-token-here
+SLACK_SIGNING_SECRET=your-signing-secret-here
+
+# Prometheus Configuration
+PROMETHEUS_URL=http://prometheus:9090
